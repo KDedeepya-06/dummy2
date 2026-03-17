@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Industry Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <nav class="dashboard-nav">
+            <h2><i class="fas fa-industry"></i> Industry Module</h2>
+            <button onclick="logout()" class="btn">Logout</button>
+        </nav>
+
+        <div class="domain-grid">
+            <div class="card">
+                <i class="fas fa-water"></i>
+                <h3>Industrial Water Usage</h3>
+                <p>Monitor production levels and water consumption efficiency.</p>
+                <a href="industrial-water-usage.html" class="btn">OPEN</a>
+            </div>
+
+            <div class="card">
+                <i class="fas fa-droplet"></i>
+                <h3>Wastewater Monitoring</h3>
+                <p>Track wastewater quality and environmental compliance.</p>
+                <a href="wastewater-monitoring.html" class="btn">OPEN</a>
+            </div>
+
+            <div class="card">
+                <i class="fas fa-recycle"></i>
+                <h3>Water Recycling Optimization</h3>
+                <p>Optimize water recycling and reuse potential.</p>
+                <a href="water-recycling-optimization.html" class="btn">OPEN</a>
+            </div>
+        </div>
+    </div>
+    <div id="toast" class="toast"></div>
+    <script src="js/app.js"></script>
+</body>
+</html>

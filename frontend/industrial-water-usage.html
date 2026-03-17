@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Industrial Water Usage</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <nav class="dashboard-nav">
+            <h2><i class="fas fa-water"></i> Industrial Water Usage</h2>
+            <div>
+                <a href="industry.html" class="btn" style="background: rgba(255,255,255,0.1); margin-right: 10px;">Back</a>
+                <button onclick="logout()" class="btn">Logout</button>
+            </div>
+        </nav>
+
+        <div class="card" style="text-align: left;">
+            <h3>Industrial Water Usage Analysis</h3>
+            <p style="color: rgba(255,255,255,0.7); font-size: 0.9rem; margin-bottom: 20px;">Monitor water consumption and production efficiency</p>
+            <form onsubmit="handleIndustryWaterUsage(event)">
+                <div class="domain-grid" style="grid-template-columns: repeat(2, 1fr);">
+                    <div class="form-group">
+                        <label>Industry Type</label>
+                        <select name="industry_type" required>
+                            <option value="">Select Industry</option>
+                            <option value="Textile">Textile</option>
+                            <option value="Food Processing">Food Processing</option>
+                            <option value="Chemical">Chemical</option>
+                            <option value="Manufacturing">Manufacturing</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Production Level (Units/day)</label>
+                        <input type="number" name="production_level" min="0" step="0.1" placeholder="e.g., 1000" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Total Water Intake (MLD)</label>
+                        <input type="number" name="total_water_intake" min="0" step="0.1" placeholder="e.g., 50" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Cooling Water Usage (MLD)</label>
+                        <input type="number" name="cooling_water_usage" min="0" step="0.1" placeholder="e.g., 20" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn">Analyze Usage</button>
+            </form>
+        </div>
+
+        <div id="spinner" class="spinner"></div>
+        <div id="results" class="results-section"></div>
+
+        <div class="history-section">
+            <h3>Recent Analysis Records</h3>
+            <div id="history-table"></div>
+        </div>
+    </div>
+    <div id="toast" class="toast"></div>
+    <script src="js/app.js"></script>
+</body>
+</html>

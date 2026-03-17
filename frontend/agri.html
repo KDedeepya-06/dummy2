@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Agriculture Dashboard</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body data-page="agriculture">
+
+<div class="gradient-bg"></div>
+
+<header class="topbar">
+
+<nav class="actions">
+
+<button onclick="logout()" class="btn">Logout</button>
+
+</nav>
+
+</header>
+
+
+<main class="content" style="padding:16px;">
+
+<h2>Agriculture Prediction</h2>
+
+
+<form id="agriApiForm" class="glass" onsubmit="handleAgriPredict(event)">
+<form id="agriForm" onsubmit="handleAgriPredict(event)">
+
+<label>Crop Type</label>
+<select name="crop_type" required>
+<option value="">Select Crop</option>
+<option value="Rice">Rice</option>
+<option value="Wheat">Wheat</option>
+<option value="Maize">Maize</option>
+<option value="Cotton">Cotton</option>
+<option value="Sugarcane">Sugarcane</option>
+</select>
+
+<label>Soil Type</label>
+<select name="soil_type" required>
+<option value="">Select Soil</option>
+<option value="Sandy">Sandy</option>
+<option value="Clay">Clay</option>
+<option value="Loamy">Loamy</option>
+</select>
+
+<label>Soil Moisture Level (%)</label>
+<input type="number" name="soil_moisture" required>
+
+<label>Temperature (°C)</label>
+<input type="number" id="temperature" name="temperature" step="any">
+
+<label>Rainfall (mm)</label>
+<input type="number" id="rainfall" name="rainfall" step="any">
+
+<label>Field Area (in acres)</label>
+<input type="number" name="field_area" required>
+
+<label>Irrigation Method</label>
+<select name="irrigation_method">
+<option value="Drip Irrigation">Drip Irrigation</option>
+<option value="Sprinkler Irrigation">Sprinkler Irrigation</option>
+<option value="Flood Irrigation">Flood Irrigation</option>
+</select>
+
+<label>Location (for weather data)</label>
+<input type="text" id="location" name="location" placeholder="Enter city (e.g., Vijayawada)">
+
+<button type="button" onclick="getRainfall()" class="btn">Fetch Weather</button>
+
+<br><br>
+
+<button type="submit">Predict Irrigation</button>
+
+</form>
+
+
+
+<div class="card glass" style="padding:16px;margin-top:20px">
+
+<div id="agriApiResult">
+
+Prediction result will appear here.
+
+</div>
+
+</div>
+
+<div class="history-section" style="margin-top:20px">
+<h3>Recent Predictions (Database Records)</h3>
+<div id="history-table"></div>
+
+</div>
+
+
+</main>
+
+
+<div id="toast"></div>
+
+<div class="spinner-overlay" id="spinnerOverlay">
+<div class="spinner"></div>
+</div>
+
+<script src="js/app.js"></script>
+
+</body>
+</html>
